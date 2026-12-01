@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTech Panel — Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#0a1f33 0%,#081726 240px,#071222 100%);color:#eaf4fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",Arial,Helvetica,sans-serif;line-height:1.6}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+header.top{background:rgba(13,27,42,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid #22c3ee;padding:10px 0;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid #1d3a52;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.brand h1{font-size:20px;color:#fff;font-weight:800;letter-spacing:-.2px}
+.badge-admin{background:#22c3ee;color:#081726;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:bold}
+.langbtns{display:flex;gap:6px;flex-wrap:wrap}
+.langbtns button{background:#10283f;color:#eaf4fb;border:1px solid #1d3a52;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px;transition:background .15s,box-shadow .15s}
+.langbtns button:hover{background:#16324b;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.langbtns button.active{background:#22c3ee;color:#081726;font-weight:bold}
+.card{background:#0d1b2a;border:1px solid #22384e;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.30)}
+.btn{display:inline-block;background:linear-gradient(135deg,#22c3ee,#0ea5e9);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.30);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,165,233,.36);filter:brightness(1.05)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid rgba(34,195,238,.45);outline-offset:2px}
+.btn.green{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 4px 14px rgba(34,197,94,.30)}
+.btn.red{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.30)}
+.btn.ghost{background:#10283f;color:#eaf4fb;border:1px solid #1d3a52;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.btn.small{padding:7px 12px;font-size:13px;width:auto;margin:2px}
+input,select,textarea{width:100%;background:#10283f;color:#eaf4fb;border:1px solid #1d3a52;border-radius:12px;padding:12px;margin:6px 0;font-size:15px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#22c3ee;box-shadow:0 0 0 3px rgba(34,195,238,.25)}
+label{font-size:14px;color:#b3c6d6}
+h2{font-size:21px;margin-bottom:8px;color:#fff;font-weight:800;letter-spacing:-.2px}
+h3{font-size:17px;margin:10px 0;color:#fff;letter-spacing:-.2px}
+.note{background:#10283f;border-left:4px solid #22c3ee;border-radius:8px;padding:10px 12px;font-size:14px;color:#b3c6d6;margin:10px 0}
+.note code{color:#22c3ee;word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#0d2438;border:1px solid #22384e;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.stat b{display:block;font-size:20px;color:#22c3ee;word-break:break-word}
+.stat span{font-size:13px;color:#b3c6d6}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nav button{background:#10283f;color:#eaf4fb;border:1px solid #1d3a52;border-radius:11px;padding:10px 14px;cursor:pointer;font-size:14px;position:relative;transition:transform .15s,box-shadow .15s,background .15s}
+.nav button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.nav button.active{background:linear-gradient(135deg,#22c3ee,#0284c7);color:#fff;font-weight:bold;border-color:#0284c7;box-shadow:0 4px 14px rgba(14,165,233,.35)}
+.notif-badge{position:absolute;top:-7px;right:-7px;background:#d64545;color:#fff;border-radius:50%;min-width:22px;height:22px;line-height:22px;font-size:12px;font-weight:bold;text-align:center;padding:0 5px}
+.tablewrap{overflow-x:auto;background:#0d1b2a;border:1px solid #22384e;border-radius:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tablewrap tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.tablewrap tbody tr:hover{background:rgba(34,195,238,.07)}
+.tablewrap td:first-child{font-weight:700;color:#22c3ee;white-space:nowrap}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th{background:linear-gradient(180deg,#12283f,#0d2438);color:#22c3ee;text-align:left;padding:12px 10px;font-size:14px}
+td{color:#eaf4fb;padding:12px 10px;border-top:1px solid #1d3a52;font-size:14px;vertical-align:top;word-break:break-word}
+td a{color:#22c3ee}
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold;white-space:nowrap}
+.b-pending{background:#fef3c7;color:#92400e}.b-approved{background:#dcfce7;color:#166534}.b-rejected{background:#fee2e2;color:#991b1b}.b-progress{background:#dbeafe;color:#1e40af}.b-completed{background:#dcfce7;color:#166534}.b-partial{background:#ffedd5;color:#9a3412}.b-processing{background:#e0e7ff;color:#3730a3}.b-canceled{background:#fee2e2;color:#991b1b}
+.empty{color:#7f97ab;text-align:center;padding:22px}
+.logincard{position:relative;overflow:hidden;background:#0d1b2a;border:1px solid #22384e;color:#eaf4fb;border-radius:18px;padding:22px;margin:30px auto;max-width:460px;box-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.4)}
+.logincard:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#22c3ee,#1f7fe0,#7c3aed)}
+.logincard label{color:#eaf4fb;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.msg{margin-top:8px;font-size:14px}
+.msg.err{color:#ff8a8a}
+.msg.ok{color:#4ade80}
+.chatbox{background:#081726;border:1px solid #1d3a52;border-radius:12px;padding:12px;min-height:180px;max-height:420px;overflow-y:auto;margin:10px 0}
+.chatmsg{border-radius:10px;padding:10px 12px;margin:8px 0;max-width:90%;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.chatmsg.admin{background:#0d2438;border:1px solid #22c3ee;margin-left:auto;text-align:right}
+.chatmsg.user{background:#10283f;border:1px solid #1d3a52}
+.chatmsg small{display:block;color:#7f97ab;font-size:12px;margin-top:4px}
+.complaint{background:#10283f;border:1px solid #1d3a52;border-left:4px solid #f0b429;border-radius:10px;padding:12px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.complaint p{margin-top:6px}
+footer{color:#7f97ab;font-size:13px;text-align:center;padding:18px 16px 40px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- ADMIN LOGIN -->
+<div id="adminLogin">
+<div class="wrap">
+<div class="logincard">
+<div style="text-align:center"><img src="logo.jpg" alt="SmartTech Panel Logo" style="width:72px;height:72px;border-radius:14px;object-fit:cover">
+<h2 style="margin-top:8px">SmartTech Panel — Admin</h2></div>
+<label data-bn="অ্যাডমিন পাসওয়ার্ড" data-en="Admin password">অ্যাডমিন পাসওয়ার্ড</label>
+<div style="position:relative"><input id="adminPass" type="password" autocomplete="current-password" style="padding-right:44px">
+<button type="button" onclick="togglePw('adminPass',this)" aria-label="Show password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:19px;cursor:pointer;padding:4px;line-height:1">👁</button></div>
+<button class="btn" style="width:100%" onclick="adminLogin()" data-bn="অ্যাডমিন প্যানেলে ঢুকুন" data-en="Enter Admin Panel">অ্যাডমিন প্যানেলে ঢুকুন</button>
+<p id="adminLoginMsg" class="msg err"></p>
+</div>
+</div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp" class="hidden">
+<header class="top"><div class="wrap">
+<div class="brand"><img src="logo.jpg" alt="SmartTech Panel Logo"><h1>SmartTech Panel</h1><span class="badge-admin">ADMIN</span></div>
+<div class="langbtns"><button id="langBn" class="active" onclick="setLang('bn')">বাংলা</button><button id="langEn" onclick="setLang('en')">English</button>
+<button onclick="adminLogout()" data-bn="লগ আউট" data-en="Logout">লগ আউট</button></div>
+</div></header>
+<main><div class="wrap">
+<div class="nav">
+<button class="active" onclick="showPage('home',this)" data-bn="🏠 হোম" data-en="🏠 Home">🏠 হোম</button>
+<button onclick="showPage('funds',this)" data-bn="💰 ফান্ড রিকোয়েস্ট" data-en="💰 Fund Requests">💰 ফান্ড রিকোয়েস্ট</button>
+<button onclick="showPage('orders',this)" data-bn="📋 অর্ডার" data-en="📋 Orders">📋 অর্ডার</button>
+<button onclick="showPage('support',this)" data-bn="💬 সাপোর্ট / কমিউনিকেশন" data-en="💬 Support / Communication">💬 সাপোর্ট / কমিউনিকেশন</button>
+<button onclick="showPage('notifs',this)"><span data-bn="🔔 নোটিফিকেশন" data-en="🔔 Notifications">🔔 নোটিফিকেশন</span><span id="notifBadge" class="notif-badge hidden">0</span></button>
+<button onclick="showPage('api',this)" data-bn="🔗 API সেটিংস" data-en="🔗 API Settings">🔗 API সেটিংস</button>
+</div>
+
+<section class="page active" id="page-home">
+<h2 data-bn="অ্যাডমিন হোম" data-en="Admin Home">অ্যাডমিন হোম</h2>
+<div class="stats">
+<div class="stat"><span data-bn="মোট ইউজার" data-en="Total Users">মোট ইউজার</span><b id="statUsers">0</b></div>
+<div class="stat"><span data-bn="মোট অর্ডার" data-en="Total Orders">মোট অর্ডার</span><b id="statOrders">0</b></div>
+<div class="stat"><span data-bn="পেন্ডিং অর্ডার" data-en="Pending Orders">পেন্ডিং অর্ডার</span><b id="statPendingOrders">0</b></div>
+<div class="stat"><span data-bn="সম্পন্ন অর্ডার" data-en="Completed Orders">সম্পন্ন অর্ডার</span><b id="statCompletedOrders">0</b></div>
+<div class="stat"><span data-bn="মোট আয় (৳)" data-en="Total Revenue (BDT)">মোট আয় (৳)</span><b id="statRevenue">৳ 0</b></div>
+<div class="stat"><span data-bn="পেন্ডিং ফান্ড রিকোয়েস্ট" data-en="Pending Fund Requests">পেন্ডিং ফান্ড রিকোয়েস্ট</span><b id="statPendingFunds">0</b></div>
+<div class="stat"><span data-bn="প্রোভাইডার ব্যালেন্স (USD)" data-en="Provider Balance (USD)">প্রোভাইডার ব্যালেন্স (USD)</span><b id="statProviderBalance">—</b></div>
+</div>
+<div class="note" data-bn="প্রোভাইডার ব্যালেন্স শুধু দেখার জন্য — এখান থেকে বদলানো যায় না।" data-en="The provider balance is view-only — it cannot be changed from here.">প্রোভাইডার ব্যালেন্স শুধু দেখার জন্য — এখান থেকে বদলানো যায় না।</div>
+</section>
+
+<section class="page" id="page-funds">
+<h2 data-bn="💰 ফান্ড রিকোয়েস্ট" data-en="💰 Fund Requests">💰 ফান্ড রিকোয়েস্ট</h2>
+<div class="tablewrap"><table>
+<thead><tr><th data-bn="ইউজারনেম" data-en="Username">ইউজারনেম</th><th data-bn="ইউজার আইডি" data-en="User ID">ইউজার আইডি</th><th data-bn="মেথড" data-en="Method">মেথড</th><th data-bn="অ্যামাউন্ট (৳)" data-en="Amount (BDT)">অ্যামাউন্ট (৳)</th><th>TrxID</th><th data-bn="তারিখ" data-en="Date">তারিখ</th><th data-bn="স্ট্যাটাস" data-en="Status">স্ট্যাটাস</th><th data-bn="অ্যাকশন" data-en="Action">অ্যাকশন</th></tr></thead>
+<tbody id="adminFundBody"></tbody>
+</table><p class="empty" id="fundsEmpty" data-bn="কোনো ফান্ড রিকোয়েস্ট নেই।" data-en="No fund requests.">কোনো ফান্ড রিকোয়েস্ট নেই।</p></div>
+
+<div class="card"><h3 data-bn="💰 ব্যালেন্স কন্ট্রোল" data-en="💰 Balance Control">💰 ব্যালেন্স কন্ট্রোল</h3>
+<label data-bn="ইউজার বেছে নিন" data-en="Choose a user">ইউজার বেছে নিন</label>
+<select id="balanceUserSelect" onchange="renderBalanceInfo()"></select>
+<p><span data-bn="বর্তমান ব্যালেন্স: " data-en="Current balance: ">বর্তমান ব্যালেন্স: </span><b id="balanceCurrent">৳ 0</b></p>
+<label data-bn="অ্যামাউন্ট (৳)" data-en="Amount (BDT)">অ্যামাউন্ট (৳)</label>
+<input id="balanceAmount" type="number" min="0" step="0.01" value="0">
+<button class="btn green" onclick="balanceAdd()" data-bn="ব্যালেন্সে যোগ করুন" data-en="Add to balance">ব্যালেন্সে যোগ করুন</button>
+<button class="btn" onclick="balanceSet()" data-bn="ব্যালেন্স সেট করুন" data-en="Set balance">ব্যালেন্স সেট করুন</button>
+<p id="balanceMsg" class="msg ok"></p>
+</div>
+</section>
+
+<section class="page" id="page-orders">
+<h2 data-bn="📋 সব অর্ডার" data-en="📋 All Orders">📋 সব অর্ডার</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th data-bn="ইউজার" data-en="User">ইউজার</th><th data-bn="সার্ভিস" data-en="Service">সার্ভিস</th><th data-bn="লিংক" data-en="Link">লিংক</th><th data-bn="পরিমাণ" data-en="Quantity">পরিমাণ</th><th data-bn="চার্জ (৳)" data-en="Charge (BDT)">চার্জ (৳)</th><th data-bn="তারিখ" data-en="Date">তারিখ</th><th data-bn="স্ট্যাটাস" data-en="Status">স্ট্যাটাস</th></tr></thead>
+<tbody id="adminOrdersBody"></tbody>
+</table><p class="empty" id="ordersEmpty" data-bn="কোনো অর্ডার নেই।" data-en="No orders.">কোনো অর্ডার নেই।</p></div>
+
+<div class="card"><h3 data-bn="➕ ম্যানুয়াল অর্ডার" data-en="➕ Manual Order">➕ ম্যানুয়াল অর্ডার</h3>
+<label data-bn="ইউজার বেছে নিন" data-en="Choose a user">ইউজার বেছে নিন</label>
+<select id="manualUserSelect"></select>
+<label data-bn="সার্ভিসের নাম / আইডি" data-en="Service name / ID">সার্ভিসের নাম / আইডি</label>
+<input id="manualService" type="text">
+<label data-bn="লিংক" data-en="Link">লিংক</label>
+<input id="manualLink" type="text">
+<div class="row2">
+<div><label data-bn="পরিমাণ" data-en="Quantity">পরিমাণ</label><input id="manualQty" type="number" min="1" step="1" value="100"></div>
+<div><label data-bn="চার্জ (৳)" data-en="Charge (BDT)">চার্জ (৳)</label><input id="manualCharge" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<button class="btn green" onclick="createManualOrder()" data-bn="অর্ডার তৈরি করুন" data-en="Create order">অর্ডার তৈরি করুন</button>
+<p id="manualOrderMsg" class="msg ok"></p>
+</div>
+</section>
+
+<section class="page" id="page-support">
+<h2 data-bn="💬 সাপোর্ট / কমিউনিকেশন" data-en="💬 Support / Communication">💬 সাপোর্ট / কমিউনিকেশন</h2>
+<div class="card"><h3 data-bn="ইউজার বেছে নিন" data-en="Choose a user">ইউজার বেছে নিন</h3>
+<select id="supportUserSelect" onchange="renderConversation()"></select>
+<div id="conversationBox" class="chatbox"></div>
+<label data-bn="মেসেজ লিখুন" data-en="Write a message">মেসেজ লিখুন</label>
+<textarea id="supportMsgInput" rows="3"></textarea>
+<button class="btn" onclick="sendAdminMessage()" data-bn="মেসেজ পাঠান" data-en="Send message">মেসেজ পাঠান</button>
+<p id="supportMsg" class="msg ok"></p>
+</div>
+
+<div class="card"><h3 data-bn="🔑 পাসওয়ার্ড রিসেট" data-en="🔑 Password Reset">🔑 পাসওয়ার্ড রিসেট</h3>
+<p class="note" data-bn="পাসওয়ার্ড বদলানোর একমাত্র জায়গা এখানে। নতুন পাসওয়ার্ড শুধু হ্যাশ আকারে সংরক্ষণ করা হয়, পাসওয়ার্ড কোথাও দেখানো হয় না।" data-en="This is the only place to change a password. The new password is stored only as a hash; the password itself is never shown.">পাসওয়ার্ড বদলানোর একমাত্র জায়গা এখানে। নতুন পাসওয়ার্ড শুধু হ্যাশ আকারে সংরক্ষণ করা হয়, পাসওয়ার্ড কোথাও দেখানো হয় না।</p>
+<label data-bn="ইউজার বেছে নিন" data-en="Choose a user">ইউজার বেছে নিন</label>
+<select id="resetUserSelect"></select>
+<label data-bn="নতুন পাসওয়ার্ড" data-en="New password">নতুন পাসওয়ার্ড</label>
+<div style="position:relative"><input id="resetNewPass" type="password" autocomplete="new-password" style="padding-right:44px">
+<button type="button" onclick="togglePw('resetNewPass',this)" aria-label="Show password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:19px;cursor:pointer;padding:4px;line-height:1">👁</button></div>
+<button class="btn red" onclick="resetUserPassword()" data-bn="পাসওয়ার্ড রিসেট করুন" data-en="Reset password">পাসওয়ার্ড রিসেট করুন</button>
+<p id="resetMsg" class="msg ok"></p>
+</div>
+</section>
+
+<section class="page" id="page-notifs">
+<h2 data-bn="🔔 নোটিফিকেশন" data-en="🔔 Notifications">🔔 নোটিফিকেশন</h2>
+<div class="note" data-bn="ফোনে সাউন্ডসহ নোটিফিকেশন পেতে Telegram বট (@Smart_SMMPanel_bot) আর ব্যাকএন্ড পুশ লাগবে। এই পেজ খোলা থাকলে নতুন ফান্ড রিকোয়েস্ট বা অর্ডার এলে এখানেই বিপ শব্দ হবে আর নোটিফিকেশন মেনুতে সংখ্যা দেখাবে।" data-en="Phone alerts with sound need the Telegram bot (@Smart_SMMPanel_bot) and a backend push. While this page is open, a new fund request or order triggers a beep here and a count on the Notifications menu.">ফোনে সাউন্ডসহ নোটিফিকেশন পেতে Telegram বট (@Smart_SMMPanel_bot) আর ব্যাকএন্ড পুশ লাগবে। এই পেজ খোলা থাকলে নতুন ফান্ড রিকোয়েস্ট বা অর্ডার এলে এখানেই বিপ শব্দ হবে আর নোটিফিকেশন মেনুতে সংখ্যা দেখাবে।</div>
+<div class="card" id="notifList"></div>
+</section>
+
+<section class="page" id="page-api">
+<h2 data-bn="🔗 API সেটিংস" data-en="🔗 API Settings">🔗 API সেটিংস</h2>
+<div class="card">
+<h3>API Worker</h3>
+<p><code id="apiWorkerUrl" style="color:#22c3ee;word-break:break-all">https://smarttech-panel-api.smarttechbd-help.workers.dev</code></p>
+<div class="note" data-bn="API Key শুধু Cloudflare Worker-এর গোপন সেটিংসে (Secret) থাকে। Key কখনো কোনো ফাইলে, এই পেজে বা চ্যাটে রাখা হয় না।" data-en="The API key lives only as a Cloudflare Worker secret. The key is never kept in any file, on this page, or in chat.">API Key শুধু Cloudflare Worker-এর গোপন সেটিংসে (Secret) থাকে। Key কখনো কোনো ফাইলে, এই পেজে বা চ্যাটে রাখা হয় না।</div>
+<h3 data-bn="এন্ডপয়েন্ট" data-en="Endpoints">এন্ডপয়েন্ট</h3>
+<p>GET / — <span data-bn="ওয়ার্কার চলছে কি না দেখায়" data-en="shows whether the worker is running">ওয়ার্কার চলছে কি না দেখায়</span></p>
+<p>GET /api/balance — <span data-bn="প্রোভাইডার ব্যালেন্স (USD), শুধু দেখার জন্য" data-en="provider balance (USD), view-only">প্রোভাইডার ব্যালেন্স (USD), শুধু দেখার জন্য</span></p>
+<p>GET /api/services — <span data-bn="সার্ভিস লিস্ট" data-en="service list">সার্ভিস লিস্ট</span></p>
+<p><span data-bn="প্রোভাইডার ব্যালেন্স: " data-en="Provider balance: ">প্রোভাইডার ব্যালেন্স: </span><b id="apiProviderBalance">—</b></p>
+</div>
+</section>
+
+</div></main>
+<footer><p><b style="color:#fff">SmartTech Panel — Admin</b></p>
+<p data-bn="এই প্যানেল শুধুমাত্র প্যানেলের মালিকের জন্য।" data-en="This panel is for the panel owner only.">এই প্যানেল শুধুমাত্র প্যানেলের মালিকের জন্য।</p></footer>
+</div>
+<script>
+const ADMIN_PASSWORD_SHA256 = "560340c74ba1213385b87baec24d3ffbc60251e0134cef42bcdbc115aa560336";
+const WORKER_URL = "https://smarttech-panel-api.smarttechbd-help.workers.dev";
+const ORDER_STATUSES = ["Pending", "In progress", "Processing", "Completed", "Partial", "Canceled"];
+var currentLang = "bn";
+var audioCtx = null;
+var lastFundCount = 0;
+var lastOrderCount = 0;
+var newNotifCount = 0;
+var pollingStarted = false;
+
+function el(id){ return document.getElementById(id); }
+function togglePw(id,btn){var f=el(id);if(!f)return;if(f.type==='password'){f.type='text';if(btn)btn.textContent='🙈'}else{f.type='password';if(btn)btn.textContent='👁'}}
+function get(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function t(bn, en){ return currentLang === "bn" ? bn : en; }
+function money(n){ return "৳ " + (Number(n || 0)).toLocaleString("en-US"); }
+
+async function sha256Hex(text){
+  var data = new TextEncoder().encode(text);
+  var buf = await crypto.subtle.digest("SHA-256", data);
+  var arr = Array.from(new Uint8Array(buf));
+  return arr.map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+function userKey(u){
+  if (!u) return "";
+  return u.username || u.email || "";
+}
+function normalizeUser(u){
+  return {
+    username: u.username || u.email || "",
+    email: u.email || "",
+    passwordHash: u.passwordHash || "",
+    name: u.name || "",
+    phone: u.phone || "",
+    countryCode: u.countryCode || "+880",
+    id: u.id || "",
+    balance: Number(u.balance || 0),
+    used: Number(u.used || 0)
+  };
+}
+function getUsers(){
+  var list = get("stp_users", []).map(normalizeUser).filter(function(u){ return u.username; });
+  var seen = {};
+  list.forEach(function(u){ seen[u.username] = true; if (u.id) seen["id:" + u.id] = true; });
+  function addIfMissing(u){
+    if (!u || !u.username || seen[u.username]) return;
+    seen[u.username] = true;
+    if (u.id) seen["id:" + u.id] = true;
+    list.push(normalizeUser(u));
+  }
+  var cur = get("stp_user", null);
+  if (cur) {
+    var c = normalizeUser(cur);
+    if (c.username) {
+      var bal = get("stp_balance", null);
+      if (bal !== null && bal !== undefined) c.balance = Number(bal);
+      addIfMissing(c);
+    }
+  }
+  get("stp_funds", []).forEach(function(f){ addIfMissing({ username: f.username || f.user, id: f.userId || "" }); });
+  get("stp_orders", []).forEach(function(o){ addIfMissing({ username: o.username || o.user, id: "" }); });
+  get("stp_complaints", []).forEach(function(c){ addIfMissing({ username: c.username || c.user, id: "" }); });
+  return list;
+}
+function upsertUser(user){
+  var list = get("stp_users", []);
+  var idx = -1;
+  for (var i = 0; i < list.length; i++) {
+    if ((user.username && list[i].username === user.username) || (user.id && list[i].id && list[i].id === user.id)) { idx = i; break; }
+  }
+  if (idx >= 0) { list[idx] = Object.assign({}, list[idx], user); }
+  else { list.push(user); }
+  set("stp_users", list);
+  return list[idx >= 0 ? idx : list.length - 1];
+}
+function mirrorCurrentUser(user){
+  var cur = get("stp_user", null);
+  if (!cur) return;
+  if ((user.username && userKey(cur) === user.username) || (user.id && cur.id && cur.id === user.id)) {
+    cur.balance = Number(user.balance || 0);
+    set("stp_user", cur);
+    set("stp_balance", Number(user.balance || 0));
+  }
+}
+function pushNotif(text){
+  var ns = get("stp_notifs", []);
+  ns.unshift({ text: text, date: new Date().toLocaleString() });
+  set("stp_notifs", ns);
+}
+
+function applyLang(){
+  document.querySelectorAll("[data-bn]").forEach(function(n){
+    var v = n.getAttribute(currentLang === "bn" ? "data-bn" : "data-en");
+    if (v !== null) n.textContent = v;
+  });
+  var b = el("langBn"), e = el("langEn");
+  if (b) b.classList.toggle("active", currentLang === "bn");
+  if (e) e.classList.toggle("active", currentLang === "en");
+  document.documentElement.lang = currentLang;
+}
+function setLang(l){
+  currentLang = l; set("stp_lang", l); applyLang(); renderAll();
+}
+
+async function adminLogin(){
+  var p = (el("adminPass").value || "").trim();
+  var m = el("adminLoginMsg");
+  if (!p) { if (m) m.textContent = t("পাসওয়ার্ড লিখুন।", "Please enter a password."); return; }
+  var hash = "";
+  try { hash = await sha256Hex(p); } catch (e) { if (m) m.textContent = t("এই ব্রাউজারে লগইন করা যাচ্ছে না।", "Login is not possible in this browser."); return; }
+  if (hash !== ADMIN_PASSWORD_SHA256) {
+    if (m) m.textContent = t("ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।", "Wrong password. Please try again.");
+    el("adminPass").value = "";
+    return;
+  }
+  try {
+    localStorage.setItem("stp_admin_session", "1");
+    localStorage.setItem("stp_admin_session_at", String(Date.now()));
+  } catch (e) {}
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) {}
+  el("adminPass").value = "";
+  if (m) m.textContent = "";
+  enterAdmin();
+}
+function adminLogout(){
+  try { localStorage.removeItem("stp_admin_session"); localStorage.removeItem("stp_admin_session_at"); } catch (e) {}
+  el("adminApp").classList.add("hidden");
+  el("adminLogin").classList.remove("hidden");
+  el("adminPass").value = "";
+}
+function enterAdmin(){
+  el("adminLogin").classList.add("hidden");
+  el("adminApp").classList.remove("hidden");
+  lastFundCount = get("stp_funds", []).length;
+  lastOrderCount = get("stp_orders", []).length;
+  newNotifCount = 0;
+  updateNotifBadge();
+  renderAll();
+  startPolling();
+}
+function showPage(id, btn){
+  document.querySelectorAll("section.page").forEach(function(s){ s.classList.remove("active"); });
+  var p = el("page-" + id); if (p) p.classList.add("active");
+  document.querySelectorAll(".nav button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+  if (id === "notifs") { newNotifCount = 0; updateNotifBadge(); renderNotifs(); }
+  if (id === "funds") renderFunds();
+  if (id === "orders") renderOrders();
+  if (id === "support") renderSupport();
+  if (id === "home") renderHome();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function updateNotifBadge(){
+  var b = el("notifBadge"); if (!b) return;
+  b.textContent = String(newNotifCount);
+  b.classList.toggle("hidden", newNotifCount <= 0);
+}
+function beep(){
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var o = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.35);
+  } catch (e) {}
+}
+function startPolling(){
+  if (pollingStarted) return;
+  pollingStarted = true;
+  setInterval(function(){
+    var fc = get("stp_funds", []).length;
+    var oc = get("stp_orders", []).length;
+    var diff = 0;
+    if (fc > lastFundCount) diff += fc - lastFundCount;
+    if (oc > lastOrderCount) diff += oc - lastOrderCount;
+    if (diff > 0) {
+      newNotifCount += diff;
+      updateNotifBadge();
+      beep();
+      renderHome();
+      if (el("page-funds").classList.contains("active")) renderFunds();
+      if (el("page-orders").classList.contains("active")) renderOrders();
+      if (el("page-notifs").classList.contains("active")) renderNotifs();
+    }
+    lastFundCount = fc;
+    lastOrderCount = oc;
+  }, 10000);
+}
+function badge(st){
+  var c = { "Pending": "b-pending", "Approved": "b-approved", "Rejected": "b-rejected", "In progress": "b-progress", "Completed": "b-completed", "Partial": "b-partial", "Processing": "b-processing", "Canceled": "b-canceled" }[st] || "b-pending";
+  var s = document.createElement("span");
+  s.className = "badge " + c; s.textContent = st;
+  return s;
+}
+
+function renderAll(){
+  renderHome();
+  renderFunds();
+  renderOrders();
+  renderSupport();
+  renderNotifs();
+}
+async function fetchProviderBalance(){
+  try {
+    var r = await fetch(WORKER_URL + "/api/balance");
+    var d = await r.json();
+    var txt = (d.balance !== undefined && d.balance !== null) ? ("$ " + d.balance + (d.currency ? " " + d.currency : "")) : "—";
+    var a = el("statProviderBalance"); if (a) a.textContent = txt;
+    var b = el("apiProviderBalance"); if (b) b.textContent = txt;
+  } catch (e) {
+    var a2 = el("statProviderBalance"); if (a2) a2.textContent = "—";
+    var b2 = el("apiProviderBalance"); if (b2) b2.textContent = "—";
+  }
+}
+function renderHome(){
+  var users = getUsers();
+  var orders = get("stp_orders", []);
+  var funds = get("stp_funds", []);
+  var pendingOrders = orders.filter(function(o){ return o.status === "Pending"; }).length;
+  var completedOrders = orders.filter(function(o){ return o.status === "Completed"; }).length;
+  var revenue = orders.filter(function(o){ return o.status === "Completed"; }).reduce(function(s, o){ return s + Number(o.charge || 0); }, 0);
+  var pendingFunds = funds.filter(function(f){ return f.status === "Pending"; }).length;
+  el("statUsers").textContent = String(users.length);
+  el("statOrders").textContent = String(orders.length);
+  el("statPendingOrders").textContent = String(pendingOrders);
+  el("statCompletedOrders").textContent = String(completedOrders);
+  el("statRevenue").textContent = money(revenue);
+  el("statPendingFunds").textContent = String(pendingFunds);
+  fetchProviderBalance();
+}
+function fillUserSelect(sel, keepValue){
+  if (!sel) return;
+  var prev = keepValue ? sel.value : "";
+  var users = getUsers();
+  sel.innerHTML = "";
+  if (!users.length) {
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = t("কোনো ইউজার নেই", "No users"); sel.appendChild(o0);
+    return;
+  }
+  users.forEach(function(u){
+    var o = document.createElement("option");
+    o.value = u.username;
+    o.textContent = u.username + (u.id ? " (" + u.id + ")" : "");
+    sel.appendChild(o);
+  });
+  if (prev) sel.value = prev;
+}
+function renderFunds(){
+  fillUserSelect(el("balanceUserSelect"), true);
+  renderBalanceInfo();
+  var tb = el("adminFundBody"); if (!tb) return;
+  var list = get("stp_funds", []);
+  var em = el("fundsEmpty"); if (em) em.style.display = list.length ? "none" : "block";
+  tb.innerHTML = "";
+  list.forEach(function(f, i){
+    var tr = document.createElement("tr");
+    var u = getUsers().find(function(x){ return x.username === (f.username || f.user) || (f.userId && x.id === f.userId); });
+    var cells = [f.username || f.user || "", f.userId || (u ? u.id : ""), f.method || "", money(f.amount), f.trxid || "", f.date || ""];
+    cells.forEach(function(v){ var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    var st = document.createElement("td"); st.appendChild(badge(f.status || "Pending")); tr.appendChild(st);
+    var ac = document.createElement("td");
+    if ((f.status || "Pending") === "Pending") {
+      var ok = document.createElement("button"); ok.className = "btn small green"; ok.textContent = t("Approve", "Approve");
+      ok.onclick = function(){ approveFund(i); };
+      var no = document.createElement("button"); no.className = "btn small red"; no.textContent = t("Reject", "Reject");
+      no.onclick = function(){ rejectFund(i); };
+      ac.appendChild(ok); ac.appendChild(document.createTextNode(" ")); ac.appendChild(no);
+    } else { ac.textContent = "—"; }
+    tr.appendChild(ac);
+    tb.appendChild(tr);
+  });
+}
+function renderBalanceInfo(){
+  var sel = el("balanceUserSelect"); if (!sel || !sel.value) { var b = el("balanceCurrent"); if (b) b.textContent = money(0); return; }
+  var u = getUsers().find(function(x){ return x.username === sel.value; });
+  el("balanceCurrent").textContent = money(u ? u.balance : 0);
+}
+function approveFund(i){
+  var funds = get("stp_funds", []);
+  if (!funds[i] || (funds[i].status || "Pending") !== "Pending") return;
+  var f = funds[i];
+  var amt = Number(f.amount || 0);
+  var username = f.username || f.user || "";
+  var user = getUsers().find(function(x){ return x.username === username || (f.userId && x.id === f.userId); });
+  if (!user) user = { username: username, email: "", passwordHash: "", name: "", phone: "", countryCode: "+880", id: f.userId || "", balance: 0, used: 0 };
+  user.balance = Number(user.balance || 0) + amt;
+  upsertUser(user);
+  mirrorCurrentUser(user);
+  funds[i].status = "Approved";
+  set("stp_funds", funds);
+  pushNotif(t("ফান্ড Approved: ", "Fund approved: ") + money(amt) + " — " + username);
+  renderAll();
+}
+function rejectFund(i){
+  var funds = get("stp_funds", []);
+  if (!funds[i]) return;
+  funds[i].status = "Rejected";
+  set("stp_funds", funds);
+  pushNotif(t("ফান্ড Rejected: ", "Fund rejected: ") + money(funds[i].amount) + " — " + (funds[i].username || funds[i].user || ""));
+  renderAll();
+}
+function balanceAdd(){
+  var sel = el("balanceUserSelect"); if (!sel || !sel.value) return;
+  var amt = Number(el("balanceAmount").value || 0);
+  if (!(amt > 0)) { el("balanceMsg").textContent = t("সঠিক অ্যামাউন্ট লিখুন।", "Please enter a valid amount."); return; }
+  var user = getUsers().find(function(x){ return x.username === sel.value; });
+  if (!user) return;
+  user.balance = Number(user.balance || 0) + amt;
+  upsertUser(user); mirrorCurrentUser(user);
+  el("balanceMsg").textContent = t("ব্যালেন্সে যোগ হয়েছে: ", "Added to balance: ") + money(amt);
+  renderAll();
+}
+function balanceSet(){
+  var sel = el("balanceUserSelect"); if (!sel || !sel.value) return;
+  var amt = Number(el("balanceAmount").value || 0);
+  if (amt < 0) { el("balanceMsg").textContent = t("সঠিক অ্যামাউন্ট লিখুন।", "Please enter a valid amount."); return; }
+  var user = getUsers().find(function(x){ return x.username === sel.value; });
+  if (!user) return;
+  user.balance = amt;
+  upsertUser(user); mirrorCurrentUser(user);
+  el("balanceMsg").textContent = t("ব্যালেন্স সেট হয়েছে: ", "Balance set to: ") + money(amt);
+  renderAll();
+}
+function renderOrders(){
+  fillUserSelect(el("manualUserSelect"), true);
+  var tb = el("adminOrdersBody"); if (!tb) return;
+  var list = get("stp_orders", []);
+  var em = el("ordersEmpty"); if (em) em.style.display = list.length ? "none" : "block";
+  tb.innerHTML = "";
+  list.forEach(function(o, i){
+    var tr = document.createElement("tr");
+    function addCell(v){ var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }
+    addCell(o.id || "");
+    addCell(o.username || o.user || "");
+    addCell(o.service || "");
+    var linkTd = document.createElement("td");
+    if (o.link) {
+      var a = document.createElement("a"); a.href = o.link; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = o.link.length > 40 ? o.link.slice(0, 40) + "…" : o.link;
+      linkTd.appendChild(a);
+    } else { linkTd.textContent = ""; }
+    tr.appendChild(linkTd);
+    addCell(String(o.qty || o.quantity || ""));
+    addCell(money(o.charge));
+    addCell(o.date || "");
+    var st = document.createElement("td");
+    var sel = document.createElement("select"); sel.style.width = "150px"; sel.style.margin = "0";
+    ORDER_STATUSES.forEach(function(s){
+      var op = document.createElement("option"); op.value = s; op.textContent = s;
+      if ((o.status || "Pending") === s) op.selected = true;
+      sel.appendChild(op);
+    });
+    sel.onchange = function(){
+      var os = get("stp_orders", []);
+      if (os[i]) { os[i].status = sel.value; set("stp_orders", os); pushNotif(t("অর্ডার স্ট্যাটাস: ", "Order status: ") + os[i].id + " → " + sel.value); renderHome(); renderNotifs(); }
+    };
+    st.appendChild(sel); tr.appendChild(st);
+    tb.appendChild(tr);
+  });
+}
+function createManualOrder(){
+  var sel = el("manualUserSelect");
+  var username = sel ? sel.value : "";
+  var service = (el("manualService").value || "").trim();
+  var link = (el("manualLink").value || "").trim();
+  var qty = parseInt(el("manualQty").value || "0", 10) || 0;
+  var charge = Number(el("manualCharge").value || 0);
+  var m = el("manualOrderMsg");
+  if (!username) { if (m) m.textContent = t("ইউজার বেছে নিন।", "Please choose a user."); return; }
+  if (!service || !link || qty <= 0) { if (m) m.textContent = t("সার্ভিস, লিংক আর পরিমাণ ঠিকভাবে লিখুন।", "Please enter the service, link and quantity correctly."); return; }
+  var orders = get("stp_orders", []);
+  var order = { id: "M" + Date.now().toString().slice(-8), user: username, username: username, service: service, link: link, qty: qty, charge: charge, currency: "BDT", status: "Pending", date: new Date().toLocaleString(), startCount: 0, remains: qty };
+  orders.unshift(order);
+  set("stp_orders", orders);
+  pushNotif(t("ম্যানুয়াল অর্ডার: ", "Manual order: ") + order.id + " — " + username + " — " + service);
+  if (m) m.textContent = t("অর্ডার তৈরি হয়েছে: ", "Order created: ") + order.id;
+  el("manualService").value = ""; el("manualLink").value = ""; el("manualQty").value = "100"; el("manualCharge").value = "0";
+  renderAll();
+}
+
+function renderSupport(){
+  fillUserSelect(el("supportUserSelect"), true);
+  fillUserSelect(el("resetUserSelect"), true);
+  renderConversation();
+}
+function renderConversation(){
+  var box = el("conversationBox"); if (!box) return;
+  var sel = el("supportUserSelect");
+  var username = sel ? sel.value : "";
+  box.innerHTML = "";
+  if (!username) { box.textContent = t("কোনো ইউজার নেই।", "No users."); return; }
+  var complaints = get("stp_complaints", []).filter(function(c){ return (c.username || c.user) === username; });
+  complaints.forEach(function(c){
+    var d = document.createElement("div"); d.className = "complaint";
+    var h = document.createElement("b"); h.textContent = username + " — " + (c.subject || "") + " (" + (c.date || "") + ")";
+    var p = document.createElement("p"); p.textContent = c.msg || "";
+    d.appendChild(h); d.appendChild(p);
+    if (c.reply) { var r = document.createElement("p"); r.style.color = "#22c3ee"; r.textContent = t("জবাব: ", "Reply: ") + c.reply; d.appendChild(r); }
+    box.appendChild(d);
+  });
+  var msgs = get("stp_messages", []).filter(function(m){
+    return (m.to === username && m.from === "admin") || (m.to === "admin" && m.from === username);
+  });
+  if (!complaints.length && !msgs.length) {
+    box.textContent = t("এই ইউজারের সঙ্গে এখনো কোনো কথোপকথন নেই।", "No conversation with this user yet.");
+    return;
+  }
+  msgs.forEach(function(m){
+    var d = document.createElement("div");
+    d.className = "chatmsg " + (m.from === "admin" ? "admin" : "user");
+    var p = document.createElement("div"); p.textContent = m.text || "";
+    var s = document.createElement("small"); s.textContent = (m.from === "admin" ? t("অ্যাডমিন", "Admin") : username) + " — " + (m.date || "");
+    d.appendChild(p); d.appendChild(s);
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+function sendAdminMessage(){
+  var sel = el("supportUserSelect");
+  var username = sel ? sel.value : "";
+  var input = el("supportMsgInput");
+  var text = (input.value || "").trim();
+  var m = el("supportMsg");
+  if (!username) { if (m) m.textContent = t("ইউজার বেছে নিন।", "Please choose a user."); return; }
+  if (!text) { if (m) m.textContent = t("মেসেজ লিখুন।", "Please write a message."); return; }
+  var msgs = get("stp_messages", []);
+  msgs.push({ to: username, from: "admin", text: text, date: new Date().toLocaleString() });
+  set("stp_messages", msgs);
+  input.value = "";
+  if (m) m.textContent = t("মেসেজ পাঠানো হয়েছে।", "Message sent.");
+  renderConversation();
+}
+async function resetUserPassword(){
+  var sel = el("resetUserSelect");
+  var username = sel ? sel.value : "";
+  var input = el("resetNewPass");
+  var np = (input.value || "").trim();
+  var m = el("resetMsg");
+  if (!username) { if (m) { m.className = "msg err"; m.textContent = t("ইউজার বেছে নিন।", "Please choose a user."); } return; }
+  if (np.length < 6) { if (m) { m.className = "msg err"; m.textContent = t("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", "The new password must be at least 6 characters."); } return; }
+  var hash = "";
+  try { hash = await sha256Hex(np); } catch (e) { if (m) { m.className = "msg err"; m.textContent = t("পাসওয়ার্ড বদলানো যায়নি।", "The password could not be changed."); } return; }
+  var user = getUsers().find(function(x){ return x.username === username; });
+  if (!user) { if (m) { m.className = "msg err"; m.textContent = t("ইউজার পাওয়া যায়নি।", "User not found."); } return; }
+  user.passwordHash = hash;
+  upsertUser(user);
+  input.value = "";
+  if (m) { m.className = "msg ok"; m.textContent = t("পাসওয়ার্ড রিসেট হয়েছে: ", "Password reset for: ") + username; }
+  pushNotif(t("পাসওয়ার্ড রিসেট: ", "Password reset: ") + username);
+  renderNotifs();
+}
+function renderNotifs(){
+  var box = el("notifList"); if (!box) return;
+  var items = [];
+  var seen = {};
+  function add(text, date){
+    if (!text || seen[text + "|" + (date || "")]) return;
+    seen[text + "|" + (date || "")] = true;
+    items.push({ text: text, date: date || "" });
+  }
+  get("stp_notifs", []).forEach(function(n){ add(n.text, n.date); });
+  get("stp_funds", []).forEach(function(f){ add(t("ফান্ড রিকোয়েস্ট: ", "Fund request: ") + money(f.amount) + " — " + (f.username || f.user || "") + " (" + (f.status || "Pending") + ")", f.date); });
+  get("stp_orders", []).forEach(function(o){ add(t("অর্ডার: ", "Order: ") + (o.id || "") + " — " + (o.username || o.user || "") + " — " + (o.service || "") + " (" + (o.status || "Pending") + ")", o.date); });
+  get("stp_complaints", []).forEach(function(c){ add(t("অভিযোগ: ", "Complaint: ") + (c.subject || "") + " — " + (c.username || c.user || ""), c.date); });
+  box.innerHTML = "";
+  if (!items.length) { box.textContent = t("কোনো নোটিফিকেশন নেই।", "No notifications."); return; }
+  items.forEach(function(n){
+    var d = document.createElement("div");
+    d.style.cssText = "background:#10283f;border:1px solid #1d3a52;border-radius:10px;padding:12px;margin:8px 0";
+    d.textContent = "🔔 " + n.text + (n.date ? " — " + n.date : "");
+    box.appendChild(d);
+  });
+}
+(function init(){
+  var l = get("stp_lang", "bn");
+  currentLang = (l === "en") ? "en" : "bn";
+  applyLang();
+  try {
+    if (localStorage.getItem("stp_admin_session") === "1") enterAdmin();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
