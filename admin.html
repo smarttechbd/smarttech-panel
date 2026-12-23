@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040b14">
+<link rel="icon" href="logo.jpg">
 <title>SmartTech Panel — Admin</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -74,6 +76,56 @@ td a{color:#22c3ee}
 footer{color:#7f97ab;font-size:13px;text-align:center;padding:18px 16px 40px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+
+/* ===== Premium branding UI — dark glass/3D (23 Dec 2026) ===== */
+:root{--navy:#040b14;--navy2:#0d2c47;--cyan:#22c3ee;--line:rgba(125,211,252,.18)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(920px 540px at 88% -8%,rgba(34,195,238,.24),transparent 62%),radial-gradient(820px 520px at -12% 30%,rgba(2,132,199,.18),transparent 62%),radial-gradient(620px 420px at 105% 78%,rgba(37,211,102,.09),transparent 65%),#050e18;background-attachment:fixed;letter-spacing:.01em}
+.wrap{max-width:1080px;padding:0 18px}
+header.top{background:rgba(6,18,31,.76);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);border-bottom:1px solid rgba(103,232,249,.24);padding:11px 0;box-shadow:0 14px 38px rgba(0,0,0,.34)}
+.brand img{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 0 3px rgba(34,195,238,.13);transform:perspective(320px) rotateY(-7deg)}
+.brand h1{font-size:clamp(19px,4.5vw,23px);letter-spacing:-.025em}
+.badge-admin{background:linear-gradient(135deg,#67e8f9,#0284c7);color:#04111f;border-radius:999px;padding:4px 12px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(2,132,199,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.langbtns button{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.20);border-radius:999px;padding:8px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.langbtns button:hover{background:rgba(34,195,238,.14);transform:translateY(-1px)}
+.langbtns button.active{background:linear-gradient(135deg,#67e8f9,#0284c7);color:#04111f;border-color:transparent}
+.card,.stat,.tablewrap,.logincard,.chatbox,.complaint{background:rgba(13,31,50,.72);backdrop-filter:blur(18px) saturate(1.38);-webkit-backdrop-filter:blur(18px) saturate(1.38);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 54px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+.card{padding:22px}.card:hover,.stat:hover{transform:translateY(-2px);box-shadow:0 30px 62px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.10)}
+.card,.stat{transition:transform .18s ease,box-shadow .18s ease}
+.logincard{max-width:500px;margin:7vh auto 34px;padding:30px;border-radius:27px;box-shadow:0 34px 76px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.10)}
+.logincard::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-125px;top:-155px;background:radial-gradient(circle,rgba(103,232,249,.34),transparent 70%);pointer-events:none}
+.logincard>*{position:relative;z-index:1}.logincard:before{height:5px;background:linear-gradient(90deg,#67e8f9,#0284c7,#0d2c47)}
+.logincard img{width:84px!important;height:84px!important;border-radius:21px!important;box-shadow:0 18px 40px rgba(0,0,0,.46),0 0 0 3px rgba(34,195,238,.14)}
+.logincard h2{font-size:clamp(23px,6vw,30px);letter-spacing:-.025em}
+.nav{gap:7px;margin:18px 0;padding:8px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border:1px solid var(--line);border-radius:21px;box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.nav button{background:transparent;border:1px solid transparent;border-radius:999px;padding:10px 15px}
+.nav button:hover{background:rgba(34,195,238,.12);transform:translateY(-1px);box-shadow:none}
+.nav button.active{background:linear-gradient(135deg,#0d2c47,#0284c7);border-color:rgba(103,232,249,.34);box-shadow:0 12px 28px rgba(2,132,199,.30),inset 0 1px 0 rgba(255,255,255,.22)}
+.stats{gap:12px}.stat{padding:18px 12px;border-radius:20px}.stat b{color:#67e8f9;font-size:23px;letter-spacing:-.02em}.stat span{color:#a9c2d6}
+.btn{border-radius:999px;padding:12px 22px;background:linear-gradient(135deg,#22c3ee,#0284c7 60%,#075985);box-shadow:0 13px 30px rgba(2,132,199,.32),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 19px 38px rgba(2,132,199,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.green{background:linear-gradient(135deg,#22c55e,#15803d)}.btn.red{background:linear-gradient(135deg,#f87171,#b91c1c)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(12px)}
+input,select,textarea{background:rgba(4,17,31,.72);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:13px 14px;box-shadow:inset 0 2px 8px rgba(0,0,0,.24)}
+input:focus,select:focus,textarea:focus{border-color:#22c3ee;box-shadow:0 0 0 4px rgba(34,195,238,.17),inset 0 2px 8px rgba(0,0,0,.20)}
+.note{background:rgba(14,42,67,.66);backdrop-filter:blur(14px);border:1px solid var(--line);border-left:4px solid #22c3ee;border-radius:15px}
+.tablewrap{border-radius:20px}.tablewrap tbody tr:nth-child(even){background:rgba(255,255,255,.025)}.tablewrap tbody tr:hover{background:rgba(34,195,238,.08)}
+th{background:linear-gradient(135deg,#040b14,#0d2c47 62%,#075985);color:#a5f3fc}
+td{border-top-color:rgba(125,211,252,.13)}
+.chatbox{background:rgba(4,17,31,.62);border-radius:18px}.chatmsg{border-radius:15px;box-shadow:0 12px 28px rgba(0,0,0,.26)}
+.chatmsg.admin{background:linear-gradient(135deg,rgba(13,44,71,.94),rgba(3,105,161,.82));border-color:rgba(103,232,249,.38)}
+.chatmsg.user{background:rgba(255,255,255,.055);border-color:var(--line)}
+.complaint{border-left:4px solid #f0b429;border-radius:17px}
+h2{letter-spacing:-.02em}h3{letter-spacing:-.015em}footer{color:#7f97ab}
+@media(max-width:640px){
+ .wrap{padding:0 14px}.brand img{width:41px;height:41px}.brand h1{font-size:18px}.badge-admin{font-size:10px;padding:3px 9px}
+ .langbtns button{padding:7px 10px;font-size:13px}.logincard{margin:28px 2px;padding:23px;border-radius:24px}
+ .card{padding:18px;border-radius:20px}.nav{border-radius:18px;padding:7px}.nav button{padding:9px 12px;font-size:13px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px 8px}.stat b{font-size:19px}.row2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.stat,.btn{transition:none}.card:hover,.stat:hover,.btn:hover{transform:none}}
+
 </style>
 </head>
 <body>

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06121f">
+<link rel="icon" href="logo.jpg">
 <title>SmartTech Panel</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -166,6 +168,87 @@ input[disabled]{opacity:.8;cursor:not-allowed;background:#eef2f7;color:#64748b}
 .msgitem b{font-size:14px;color:#0f2438}
 .msgitem .msgdate{font-size:12px;color:#64748b;margin-left:6px}
 .msgitem p{font-size:14px;color:#12283a;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+
+/* ===== Premium branding UI — Starlink-style restraint + glass/3D (23 Dec 2026) ===== */
+:root{--navy:#06121f;--navy2:#0d2c47;--cyan:#22c3ee;--brand:#0097c9;--ink:#0d1b2a;--muted:#5b7185;--line:rgba(148,190,220,.34)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -6%,rgba(34,195,238,.24),transparent 62%),radial-gradient(820px 500px at -12% 28%,rgba(0,151,201,.16),transparent 62%),radial-gradient(620px 420px at 105% 72%,rgba(37,211,102,.10),transparent 65%),#edf3f8;background-attachment:fixed;color:var(--ink);letter-spacing:.01em}
+.wrap{max-width:980px;padding:0 18px}
+header.top{background:rgba(248,251,253,.78);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);border-bottom:1px solid rgba(255,255,255,.72);padding:10px 0;box-shadow:0 10px 34px rgba(8,30,50,.10)}
+.brand{gap:12px;min-width:0}
+.brand img{width:43px;height:43px;border-radius:13px;border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 20px rgba(8,30,50,.28),0 0 0 3px rgba(34,195,238,.14);transform:perspective(320px) rotateY(-7deg)}
+.brand h1{font-size:clamp(18px,4.6vw,22px);letter-spacing:-.025em;white-space:nowrap}
+.langbtns button,.dotsbtn{background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(148,190,220,.42);border-radius:999px;padding:8px 13px;box-shadow:0 5px 16px rgba(8,30,50,.08),inset 0 1px 0 rgba(255,255,255,.8)}
+.langbtns button:hover,.dotsbtn:hover{background:rgba(255,255,255,.92);transform:translateY(-1px);box-shadow:0 9px 22px rgba(8,30,50,.13),inset 0 1px 0 #fff}
+.langbtns button.active{background:linear-gradient(135deg,var(--navy2),#0284c7);border-color:transparent;box-shadow:0 8px 20px rgba(2,132,199,.28)}
+.dotsbtn{width:42px;height:42px;padding:0;display:grid;place-items:center}
+.dotsmenu{top:52px;min-width:238px;background:rgba(255,255,255,.97);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.8);border-radius:20px;box-shadow:0 26px 58px rgba(8,30,50,.28),inset 0 1px 0 #fff}
+.dotsmenu button{padding:13px 17px;border-bottom-color:rgba(148,190,220,.20)}
+.dotsmenu button:hover{background:rgba(224,242,254,.72)}
+.menubalance{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 17px;border:0}
+.menubalance:hover{background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.menubalance b{color:#67e8f9}
+.hero{position:relative;overflow:hidden;text-align:left;margin:24px 0 0;border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:clamp(38px,7vw,62px) clamp(24px,6vw,54px) clamp(64px,9vw,82px);background:linear-gradient(150deg,#040b14 0%,var(--navy) 36%,var(--navy2) 72%,#0b4a6e 100%);box-shadow:0 32px 66px rgba(4,25,45,.42),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-150px;top:-205px;background:radial-gradient(circle at 35% 35%,rgba(125,226,255,.58),rgba(34,195,238,.13) 60%,transparent 73%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;left:-135px;bottom:-190px;background:radial-gradient(circle at 35% 35%,rgba(37,211,102,.34),transparent 71%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h2{max-width:780px;background:none;color:#fff;font-size:clamp(30px,6.4vw,50px);line-height:1.22;letter-spacing:-.025em;text-shadow:0 4px 22px rgba(0,0,0,.42)}
+.hero h2::before{content:"SMARTTECH PANEL";display:block;margin-bottom:16px;color:#67e8f9;font-size:12px;font-weight:800;letter-spacing:.28em;text-shadow:none}
+.hero p{max-width:650px;margin-top:16px;color:rgba(255,255,255,.78)!important;font-size:clamp(15px,2.6vw,18px);line-height:1.75}
+.logincard{width:min(580px,100%);margin:-38px auto 20px;background:rgba(255,255,255,.90);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45);border:1px solid rgba(255,255,255,.82);border-radius:26px;padding:28px;box-shadow:0 30px 64px rgba(8,30,50,.24),inset 0 1px 0 #fff;z-index:2}
+.logincard:before{height:5px;background:linear-gradient(90deg,#67e8f9,#0284c7,#0d2c47)}
+.card,.faqitem,.impnotes{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border:1px solid rgba(255,255,255,.76);border-radius:22px;padding:22px;box-shadow:0 18px 42px rgba(8,30,50,.12),inset 0 1px 0 rgba(255,255,255,.78);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover,.faqitem:hover{transform:translateY(-2px);box-shadow:0 26px 54px rgba(8,30,50,.17),inset 0 1px 0 rgba(255,255,255,.85)}
+.ordercard{background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(1.42);-webkit-backdrop-filter:blur(20px) saturate(1.42);padding:20px!important;margin:14px 0!important;box-shadow:0 28px 58px rgba(8,30,50,.17),inset 0 1px 0 #fff}
+h2{letter-spacing:-.02em}h3{letter-spacing:-.015em}
+.btn{border-radius:999px;padding:13px 24px;letter-spacing:.015em;background:linear-gradient(135deg,#22c3ee,#0284c7 58%,#075985);box-shadow:0 12px 26px rgba(2,132,199,.30),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(2,132,199,.36),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 16px rgba(2,132,199,.28)}
+.btn.blue{background:linear-gradient(135deg,#0d2c47,#0369a1 62%,#0284c7)}
+.btn.green{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 12px 26px rgba(21,128,61,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 8px 20px rgba(8,30,50,.08),inset 0 1px 0 #fff}
+input,select,textarea{background:rgba(255,255,255,.92);border:1px solid rgba(148,190,220,.48);border-radius:14px;padding:13px 14px;box-shadow:inset 0 2px 7px rgba(8,30,50,.055)}
+input:focus,select:focus,textarea:focus{border-color:#22c3ee;box-shadow:0 0 0 4px rgba(34,195,238,.18),inset 0 2px 7px rgba(8,30,50,.04)}
+.logincard input{background:rgba(248,251,253,.94)}
+.usercard{position:relative;overflow:hidden;background:linear-gradient(135deg,#040b14,var(--navy2) 68%,#075985);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:17px 18px;margin:20px 0 12px;box-shadow:0 24px 48px rgba(4,25,45,.30),inset 0 1px 0 rgba(255,255,255,.16)}
+.usercard::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-85px;top:-125px;background:radial-gradient(circle,rgba(103,232,249,.42),transparent 70%);pointer-events:none}
+.personicon{position:relative;z-index:1;width:48px;height:48px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px rgba(0,0,0,.22)}
+.usercardtext{position:relative;z-index:1}.homeusername{color:#fff;font-size:21px;letter-spacing:-.015em}.glad{color:rgba(255,255,255,.72)}
+.balgrid{gap:11px;margin:12px 0}
+.balcard{background:rgba(255,255,255,.80);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border:1px solid rgba(255,255,255,.78);border-radius:20px;padding:15px 8px;box-shadow:0 16px 36px rgba(8,30,50,.11),inset 0 1px 0 #fff}
+.balcard:hover{transform:translateY(-3px);box-shadow:0 24px 46px rgba(8,30,50,.16),inset 0 1px 0 #fff}
+.balicon{width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(145deg,#0d2c47,#0284c7);box-shadow:0 9px 20px rgba(2,132,199,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.balcard b{color:var(--navy);font-size:19px}.balcard span{color:var(--muted)}
+.platgrid{gap:11px;margin:12px 0}
+.plat{background:rgba(255,255,255,.76);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.82);border-bottom:3px solid rgba(125,178,214,.65);border-radius:18px;padding:13px 4px;box-shadow:0 5px 0 rgba(125,178,214,.42),0 14px 28px rgba(8,30,50,.10),inset 0 1px 0 #fff}
+.plat:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(125,178,214,.42),0 20px 36px rgba(8,30,50,.14),inset 0 1px 0 #fff}
+.plat .picon{width:36px;height:36px;border-radius:12px;box-shadow:0 8px 18px rgba(8,30,50,.24),inset 0 1px 0 rgba(255,255,255,.38)}
+.plat.active{background:linear-gradient(145deg,#06121f,#0d2c47 58%,#0369a1);border-color:rgba(103,232,249,.55);border-bottom-color:#082f49;box-shadow:0 5px 0 #082f49,0 18px 36px rgba(8,47,73,.34),inset 0 1px 0 rgba(255,255,255,.2)}
+.methods button,.step,.msgitem{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.78);border-radius:15px;box-shadow:0 10px 24px rgba(8,30,50,.08),inset 0 1px 0 #fff}
+.methods button.active{background:linear-gradient(135deg,#0d2c47,#0284c7);border-color:transparent}
+.note{background:rgba(224,242,254,.68);backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.34);border-left:4px solid #0284c7;border-radius:14px}
+.filters button{border-radius:13px}.filters button:hover{background:rgba(224,242,254,.68)}
+.filters button.active{background:linear-gradient(135deg,#0d2c47,#0284c7);box-shadow:0 12px 26px rgba(2,132,199,.26)}
+.searchrow input{border-radius:14px 0 0 14px}.searchrow button{border-radius:0 14px 14px 0;background:linear-gradient(135deg,#0d2c47,#0284c7)}
+.tablewrap{background:rgba(255,255,255,.84);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);border-radius:19px;box-shadow:0 18px 40px rgba(8,30,50,.11),inset 0 1px 0 #fff}
+th{background:linear-gradient(135deg,#06121f,#0d2c47 62%,#075985);color:#e0f2fe}
+.tablewrap tbody tr:nth-child(even){background:rgba(240,249,255,.62)}.tablewrap tbody tr:hover{background:rgba(224,242,254,.78)}
+.copyrow,.qrbox{background:rgba(255,255,255,.84);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.82);border-radius:18px;box-shadow:0 16px 36px rgba(8,30,50,.11),inset 0 1px 0 #fff}
+.copybtn{border-radius:999px;background:linear-gradient(135deg,#0d2c47,#0284c7)}
+.needhelp{background:rgba(6,18,31,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(103,232,249,.32);border-radius:999px;box-shadow:0 18px 40px rgba(4,25,45,.38),inset 0 1px 0 rgba(255,255,255,.2)}
+footer{color:#71869a;padding-bottom:82px}
+@media(max-width:640px){
+ .wrap{padding:0 14px}header.top{padding:8px 0}.brand img{width:39px;height:39px}.brand h1{font-size:17px}
+ .langbtns button{padding:7px 10px;font-size:13px}.dotsbtn{width:39px;height:39px}
+ .hero{margin-top:16px;border-radius:24px;padding:36px 22px 62px}.hero h2{font-size:30px}.hero h2::before{font-size:10px;letter-spacing:.24em}
+ .logincard{margin:-30px 3px 18px;padding:21px;border-radius:23px}
+ .card,.faqitem,.impnotes{padding:18px;border-radius:20px}.ordercard{padding:17px!important}
+ .balgrid{gap:8px}.balcard{padding:12px 4px;border-radius:17px}.balicon{width:35px;height:35px}.balcard b{font-size:16px}.balcard span{font-size:10.5px}
+ .platgrid{gap:8px}.plat{padding:11px 2px;border-radius:16px}.plat span{font-size:9.5px}.plat .picon{width:33px;height:33px}
+ .stats{gap:8px}.stat{padding:11px 5px}.stat b{font-size:17px}.stat span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.plat,.balcard{transition:none}.card:hover,.btn:hover,.plat:hover,.balcard:hover{transform:none}}
+
 </style>
 </head>
 <body>
